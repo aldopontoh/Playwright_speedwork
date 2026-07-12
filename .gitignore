@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Reports and results
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Credentials
+.env
+.env.*
+
+# Local/temporary files
+*.png
+*.webm
+*.log
+test_*.js
+inspect_*.js
+print_*.js
+check_*.js
+find_*.js
+list_*.js
+capture_*.js
+summarize_*.js
