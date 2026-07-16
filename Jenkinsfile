@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        MOZ_DISABLE_CONTENT_SANDBOX = '1'
+    }
+
     triggers {
         // Berjalan otomatis setiap hari Minggu tengah malam
         cron('0 0 * * 0')
