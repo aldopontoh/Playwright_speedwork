@@ -35,10 +35,10 @@ pipeline {
                 )]) {
                     
                     echo 'Running Regression Tests on Headless Google Chrome...'
-                    bat 'npx playwright test tests/login.spec.ts --project=chromium --workers=1'
+                    bat 'npx playwright test --project=chromium --workers=1'
                     
                     echo 'Running Regression Tests on Headless Mozilla Firefox...'
-                    bat 'npx playwright test tests/login.spec.ts --project=firefox --workers=1'
+                    bat 'npx playwright test --project=firefox --workers=1'
                     
                 }
             }
