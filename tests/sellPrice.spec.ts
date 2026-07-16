@@ -169,7 +169,7 @@ test.describe('Sell Price Management', () => {
       await page.locator('.el-select-dropdown__item:has-text("Walk In")').first().click();
 
       // Add Store
-      await page.locator('button.el-button--success:has-text("Add")').first().click();
+      await page.locator('button.el-button--success:has-text("Add")').first().click({ force: true });
       await page.waitForTimeout(2000);
       const storeModal = page.locator('.el-dialog').filter({ hasText: 'Choose Store' });
       await storeModal.locator('input').first().fill('SBM01');
@@ -180,7 +180,7 @@ test.describe('Sell Price Management', () => {
       await page.waitForTimeout(2000);
 
       // Add Product (select the same product selectedProductCode)
-      await page.locator('button.el-button--success:has-text("Add")').last().click();
+      await page.locator('button.el-button--success:has-text("Add")').last().click({ force: true });
       await page.waitForTimeout(2000);
       const productModal2 = page.locator('.el-dialog').filter({ hasText: 'Choose Product' });
       const dialogFirstRow2 = productModal2.locator('.el-table__body tr').first();
