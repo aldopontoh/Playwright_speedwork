@@ -2,14 +2,8 @@ pipeline {
     agent any
 
     triggers {
-        // Runs weekly on Sunday at midnight (0 0 * * 0)
+        // Berjalan otomatis setiap hari Minggu tengah malam
         cron('0 0 * * 0')
-    }
-
-    environment {
-        // Retrieve credentials securely from Jenkins credentials store
-        ACCOUNT = credentials('speedwork-account')
-        PASSWORD = credentials('speedwork-password')
     }
 
     stages {
@@ -22,21 +16,35 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 bat 'npm ci'
-                bat 'npx playwright install chromium'
+                // Mengunduh binary untuk chromium dan firefox sekaligus
+                bat 'npx playwright install chromium firefox'
             }
         }
 
         stage('Run Playwright Tests') {
             steps {
-                bat 'npx playwright test --project=chromium --workers=1'
+                // Mengambil kredensial secara aman dari Jenkins Credentials Store
+                withCredentials([usernamePassword(
+                    credentialsId: 'speedwork-account', 
+                    usernameVariable: 'ACCOUNT',
+                    passwordVariable: 'PASSWORD'
+                )]) {
+                    
+                    echo 'Running Regression Tests on Headless Google Chrome...'
+                    bat 'npx playwright test --project=chromium --workers=1'
+                    
+                    echo 'Running Regression Tests on Headless Mozilla Firefox...'
+                    bat 'npx playwright test --project=firefox --workers=1'
+                    
+                }
             }
         }
     }
 
     post {
         always {
-            // Publish Playwright HTML report in Jenkins interface
-            publishHTML(target: [
+            // Memublikasikan hasil Playwright HTML report ke UI Jenkins
+            publishHTML([
                 allowMissing: true,
                 alwaysLinkToLastBuild: true,
                 keepAll: true,
@@ -44,7 +52,8 @@ pipeline {
                 reportFiles: 'index.html',
                 reportName: 'Playwright HTML Report'
             ])
-            // Archive screenshots and videos from failed tests
+            
+            // Mengarsipkan screenshot, video, atau trace file jika ada test yang gagal
             archiveArtifacts artifacts: 'test-results/**/*', allowEmptyArchive: true
         }
     }
